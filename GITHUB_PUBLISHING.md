@@ -8,6 +8,10 @@
 2. 核实代码及标定参数可公开。DeepSORT 第三方代码的 GPL 标示和许可证副本位于 `algorithm/sort/3rdparty/deepsort/`。这不代表仓库所有文件具有统一许可证；其他代码的权属仍应先确认。
 3. 检查暂存清单：确认源码、四份文档、两张源图片、一张首页架构裁剪图和视频都在；不得出现模型、`.engine`、`.onnx`、`build*` 或设备私有配置。
 
+## 在首页显示可播放视频
+
+首页已嵌入 `docs/images/interface.png`，点击封面可以打开仓库中的 MP4 文件。若希望视频播放器直接嵌在 README：首页首次推送后，在 GitHub 网页打开仓库根目录的 `README.md` 并点编辑，把 `docs/media/demo.mp4` 拖入 Markdown 编辑区，等待 GitHub 上传并插入视频预览，再保存该网页提交。GitHub 支持在网页编辑 Markdown 文件时附加视频；当前演示文件约 1.2 MB，低于免费计划 10 MB 的视频附件上限。若该网页提交与本地分支产生分叉，回到本地继续推送前先同步：`git pull --rebase origin main`。
+
 ## 创建首个提交
 
 在此项目目录打开终端。以下姓名和邮箱用于提交署名，由你自行设置：

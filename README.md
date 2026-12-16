@@ -8,7 +8,13 @@
 
 [![Orin 系统数据流架构](docs/images/pipeline.jpeg)](docs/images/architecture.jpeg)
 
-- [运行界面截图](docs/images/interface.png) · [应用操作说明](docs/JUSHEN_INTELLIGENCE.md) · [部署与依赖](docs/DEPENDENCIES.md)
+## 运行画面与演示视频
+
+[![点击界面截图查看 MP4 演示视频](docs/images/interface.png)](docs/media/demo.mp4)
+
+[打开演示视频（MP4）](docs/media/demo.mp4) · [应用操作说明](docs/JUSHEN_INTELLIGENCE.md)
+
+- [部署与依赖](docs/DEPENDENCIES.md)
 - [技术报告与性能数据出处](docs/PROJECT_REPORT.md) · [CUDA 推理优化说明](docs/AI_INFRA_PROJECT.md) · [几何跟踪回归测试](algorithm/sort/tests/README.md)
 
 ## 硬件与依赖
@@ -88,13 +94,5 @@ ctest --test-dir build/geometry-tests --output-on-failure
 ```
 
 若本机已具备桌面应用依赖，移除 `BUILD_WRAPPER_TESTS=OFF` 还可编译并测试应用的跟踪包装层。
-
-## GitHub 发布内容和限制
-
-- 仓库忽略构建目录、依赖安装包、模型、engine、数据集和本地录屏，避免提交设备/版本专属产物。
-- `docs/` 保留了用户指定的桌面资料。原始架构图及报告含 Thor 测试性能，正文已明确其平台边界；首页另用不带性能横幅的架构裁剪图。
-- 发布前请确认 `docs/images/interface.png` 和 `docs/media/demo.mp4` 所示办公室/人员画面可以公开；如果不适合公开，应先移除并更新对应文档引用。
-- DeepSORT 子目录内若干第三方文件声明 GPL-2.0-or-later；随仓库保留其版权声明和 GPL-2.0 全文。`LICENSE` 未对整个混合来源仓库作统一授权，请发布前核实其他代码的权利归属；请勿误称整仓 GPL 或 MIT。
-- 硬件标定参数位于 `common/include/data.h`；更换相机后应校准，并验证 IR/RGB 对齐。
 
 [GitHub 上传说明](GITHUB_PUBLISHING.md)

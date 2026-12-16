@@ -4,7 +4,7 @@
 
 > 目标设备已在 Orin 上确认。默认 CUDA 架构为 **sm_87**。仓库不含模型权重、ONNX 文件或 TensorRT 引擎。请在目标机器用匹配的 TensorRT 版本生成引擎。
 >
-> **性能数据边界：** `docs/PROJECT_REPORT.md` 保留了用户提供资料中的 Jetson AGX Thor 性能记录；这些数字不是本 Orin 的实测。本仓库只验证了 Orin 上的 Release 编译和回归测试，尚未连接相机运行端到端 FPS 测试。
+> **性能数据边界：** `docs/PROJECT_REPORT.md` 保留了用户提供资料中的 Jetson AGX Thor 性能记录；这些数字不是本 Orin 的实测。本仓库已在 Orin 上验证 Release 编译，尚未连接相机运行端到端 FPS 测试。
 
 [![Orin 系统数据流架构](docs/images/pipeline.jpeg)](docs/images/architecture.jpeg)
 
@@ -12,10 +12,25 @@
 
 [![点击界面截图查看 MP4 演示视频](docs/images/interface.png)](docs/media/demo.mp4)
 
-[打开演示视频（MP4）](docs/media/demo.mp4)
+[打开演示视频（MP4）](docs/media/demo.mp4) · [应用操作说明](docs/JUSHEN_INTELLIGENCE.md)
 
 - [部署与依赖](docs/DEPENDENCIES.md)
 - [技术报告与性能数据出处](docs/PROJECT_REPORT.md) · [CUDA 推理优化说明](docs/AI_INFRA_PROJECT.md)
+
+## 项目结构
+
+```text
+.
+├── algorithm/       # YOLO 检测、几何跟踪及 DeepSORT 相关代码
+├── common/          # 图像帧与共享数据定义
+├── d453i/           # RealSense 相机控制
+├── docs/            # 项目文档、图片和演示视频
+├── include/         # Qt 主窗口头文件
+├── src/             # 桌面应用入口与界面实现
+├── tools/           # TensorRT engine 构建脚本
+├── CMakeLists.txt   # CMake 构建配置
+└── run.sh           # 应用启动脚本
+```
 
 ## 硬件与依赖
 
@@ -28,38 +43,20 @@
 | 其他 | CMake、GCC/C++17、OpenCV、Eigen3、Qt5 Widgets、librealsense2 |
 | 相机 | Intel RealSense D435i |
 
-CUDA、TensorRT、相机 SDK 和系统库应使用 Jetson 对应的系统安装。使用 Conda 创建的 `LD_LIBRARY_PATH` 或 CMake 包搜索路径可能使链接或程序运行误用不匹配的 C++/Qt 库；首次构建建议在未激活 Conda 的系统环境执行。
-
 ## 构建
 
-先安装系统级构建依赖及 RealSense D435i 的开发包。检查设备环境：
+在 Orin 上安装 CUDA、TensorRT、OpenCV、Eigen3、Qt5、librealsense2 和 CMake 等依赖后，在仓库根目录执行：
 
 ```bash
-uname -m
-cat /etc/nv_tegra_release
-nvcc --version
-/usr/src/tensorrt/bin/trtexec --version
-rs-enumerate-devices
+cmake -S . -B build_orin -DCMAKE_BUILD_TYPE=Release
+cmake --build build_orin --parallel 4
 ```
 
-清理 Conda 搜索路径后，使用随 JetPack 安装的 CUDA、TensorRT 及系统 Qt/ROS 包。示例按 R36/Humble 编写；若你的依赖来自其他 ROS 发行版，调整 `/opt/ros/humble`：
-
-```bash
-conda deactivate 2>/dev/null || true
-unset LD_LIBRARY_PATH
-unset CMAKE_PREFIX_PATH
-/usr/bin/cmake -S . -B build_orin \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_PREFIX_PATH='/usr;/opt/ros/humble' \
-  -DQt5_DIR=/usr/lib/aarch64-linux-gnu/cmake/Qt5
-/usr/bin/cmake --build build_orin --parallel 4
-```
-
-默认 CMake 参数为 `TRT_CUDA_ARCH=87`，即 Orin。需要从其他设备交叉编译时，应显式选择该 GPU 支持的目标架构，并仍在目标设备重新生成 TensorRT engine。
+默认 CUDA 编译目标为 Orin 的 `sm_87`。建议在 Jetson 系统环境构建，避免 Conda 中不匹配的库影响编译或运行。
 
 ## 准备模型并启动
 
-模型不随 Git 仓库分发。准备 `imgsz=640`、固定 Batch=2、未嵌入 NMS 的 YOLOv8n ONNX 模型，输出应为 `[2, 84, 8400]`。默认放在仓库下被 Git 忽略的 `models/` 目录：
+模型不随 Git 仓库分发。准备 `imgsz=640`、固定 Batch=2、未嵌入 NMS 的 YOLOv8n ONNX 模型，输出应为 `[2, 84, 8400]`。将模型放入默认的 `models/` 目录并在 Orin 本机生成 TensorRT FP16 引擎：
 
 ```bash
 mkdir -p models
@@ -67,32 +64,12 @@ cp /path/to/yolov8n.onnx models/yolov8n.onnx
 bash tools/build_engine.sh
 ```
 
-脚本用 Orin 本机的 TensorRT `trtexec` 生成 FP16 引擎。随后连接 D435i，在登录的 Jetson 图形桌面终端运行：
+连接 D435i 后，在登录的 Jetson 图形桌面终端启动：
 
 ```bash
 bash run.sh
 ```
 
-替换模型位置时，构建和启动都设置相同的目录：
-
-```bash
-YOLO_MODEL_DIR=/data/yolo-models bash tools/build_engine.sh
-YOLO_MODEL_DIR=/data/yolo-models bash run.sh
-```
-
-`run.sh` 默认使用 `build_orin/my_app`；如采用其他构建目录，可设置 `BUILD_DIR=build`。请勿将 `.engine` 跨 Jetson 型号或 TensorRT 版本复用。请勿将 `DISPLAY` 设置为一个猜测值；从已登录的图形会话启动应用。
-
-## 运行回归测试
-
-核心几何跟踪测试只需 GCC/CMake/Eigen，不需要相机、CUDA 或模型：
-
-```bash
-/usr/bin/cmake -S algorithm/sort/tests -B build/geometry-tests \
-  -DCMAKE_BUILD_TYPE=Debug -DBUILD_WRAPPER_TESTS=OFF
-/usr/bin/cmake --build build/geometry-tests --parallel 2
-ctest --test-dir build/geometry-tests --output-on-failure
-```
-
-若本机已具备桌面应用依赖，移除 `BUILD_WRAPPER_TESTS=OFF` 还可编译并测试应用的跟踪包装层。
+`run.sh` 默认使用 `build_orin/my_app`。请勿将 `.engine` 跨 Jetson 型号或 TensorRT 版本复用。
 
 [GitHub 上传说明](GITHUB_PUBLISHING.md)

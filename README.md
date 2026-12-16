@@ -15,7 +15,7 @@
 [打开演示视频（MP4）](docs/media/demo.mp4)
 
 - [部署与依赖](docs/DEPENDENCIES.md)
-- [技术报告与性能数据出处](docs/PROJECT_REPORT.md) · [CUDA 推理优化说明](docs/AI_INFRA_PROJECT.md) · [几何跟踪回归测试](algorithm/sort/tests/README.md)
+- [技术报告与性能数据出处](docs/PROJECT_REPORT.md) · [CUDA 推理优化说明](docs/AI_INFRA_PROJECT.md)
 
 ## 硬件与依赖
 

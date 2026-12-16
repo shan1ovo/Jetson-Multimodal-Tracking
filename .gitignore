@@ -1,0 +1,62 @@
+# Out-of-tree builds, CMake and native binaries
+build/
+build-*/
+build_*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+*_autogen/
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+Testing/
+*.o
+*.obj
+*.so
+*.so.*
+*.a
+*.dll
+*.exe
+*.out
+
+# Locally unpacked dependencies and installers
+/deps/
+*.deb
+
+# Model weights, inference engines and local recordings
+/model/
+/models/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.plan
+*.trt
+*.bag
+/input/
+/output/
+/datasets/
+/recordings/
+/*.mp4
+/*.webm
+/*.mkv
+/*.zip
+
+# Local configuration, editor state and temporary files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.cache/
+__pycache__/
+*.user
+*.log
+*.tmp
+*.bak
+* copy.cpp
+* copy.h
+*.swp
+.DS_Store
+Thumbs.db

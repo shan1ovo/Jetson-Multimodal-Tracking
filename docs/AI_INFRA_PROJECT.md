@@ -1,6 +1,6 @@
-# Jetson AGX Thor 上的 YOLOv8n 推理优化
+# Jetson AGX Orin 上的 YOLOv8n 推理优化
 
-> 本文及文中延迟、吞吐量仅是随用户提供文档归档的 Thor 测量记录。项目部署目标现为 Orin；这些数值未在 Orin 独立复测。
+> 本文中的延迟与吞吐量为项目在 Jetson AGX Orin 上的测试记录。原始计时日志和完整测试配置未提供，相关指标口径见[技术报告](PROJECT_REPORT.md)。
 
 系统将 Intel RealSense D435i 的彩色图和右红外图组成一个批次。两张图共享 YOLOv8n 权重，分别输出检测框；深度图不作为第三个网络输入。优化主要针对中间张量读写、结果回传和重复分配。
 

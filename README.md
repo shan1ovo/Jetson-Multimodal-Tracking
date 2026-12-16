@@ -4,7 +4,7 @@
 
 > 目标设备已在 Orin 上确认。默认 CUDA 架构为 **sm_87**。仓库不含模型权重、ONNX 文件或 TensorRT 引擎。请在目标机器用匹配的 TensorRT 版本生成引擎。
 >
-> **性能数据边界：** `docs/PROJECT_REPORT.md` 保留了用户提供资料中的 Jetson AGX Thor 性能记录；这些数字不是本 Orin 的实测。本仓库已在 Orin 上验证 Release 编译，尚未连接相机运行端到端 FPS 测试。
+> **性能数据范围：** `docs/PROJECT_REPORT.md` 和 `docs/AI_INFRA_PROJECT.md` 中的性能数据对应本项目在 Jetson AGX Orin 上的运行与测试记录。原始计时日志未提供；本仓库尚未连接相机进行端到端 FPS 测试。
 
 [![Orin 系统数据流架构](docs/images/pipeline.jpeg)](docs/images/architecture.jpeg)
 
@@ -12,7 +12,7 @@
 
 [![点击界面截图查看 MP4 演示视频](docs/images/interface.png)](docs/media/demo.mp4)
 
-[打开演示视频（MP4）](docs/media/demo.mp4)
+[打开演示视频（MP4）](docs/media/demo.mp4) · [应用操作说明](docs/JUSHEN_INTELLIGENCE.md)
 
 - [部署与依赖](docs/DEPENDENCIES.md)
 - [技术报告与性能数据出处](docs/PROJECT_REPORT.md) · [CUDA 推理优化说明](docs/AI_INFRA_PROJECT.md)

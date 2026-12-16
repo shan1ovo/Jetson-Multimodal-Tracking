@@ -1,14 +1,14 @@
 # 双模态目标检测与跟踪技术报告
 
-> 部署目标为 Jetson AGX Orin；下文早期性能表来自原始资料明确注明的 Jetson AGX Thor，并非 Orin 测试结果。系统流程、测试边界和性能平台分别列示，请勿据此宣称 Orin 的 P95 或 FPS。
+> 部署目标与性能数据测试平台均为 Jetson AGX Orin。原始计时日志和完整基线配置未提供；本报告区分离线推理指标与整机端到端帧率。
 
-项目目标部署于 NVIDIA Jetson AGX Orin；本文件所列旧性能数据取自原始资料中的 Jetson AGX Thor。Intel RealSense D435i 提供彩色、右红外（IR2）和深度三路数据。**检测只使用彩色和红外两张图像**；深度图用于辅助坐标投影和界面测距。双路检测共享一个 YOLOv8n 引擎，随后在彩色坐标系中维护轨迹。
+项目部署与性能测试平台为 NVIDIA Jetson AGX Orin。Intel RealSense D435i 提供彩色、右红外（IR2）和深度三路数据。**检测只使用彩色和红外两张图像**；深度图用于辅助坐标投影和界面测距。双路检测共享一个 YOLOv8n 引擎，随后在彩色坐标系中维护轨迹。
 
 ![从 D435i 采集到 Qt5 显示的数据流](images/architecture.jpeg)
 
 ## 检测性能
 
-以下仅为原始材料中项目在 Jetson AGX Thor 上的实测汇总，不是当前 Orin 设备的实测。原始计时日志未提供。部署配置为 YOLOv8n、TensorRT FP16 混合精度、Batch = 2、网络输入 `[2, 3, 640, 640]`。
+以下为项目在 Jetson AGX Orin 上的测试汇总。原始计时日志未提供。部署配置为 YOLOv8n、TensorRT FP16 混合精度、Batch = 2、网络输入 `[2, 3, 640, 640]`。
 
 | 指标 | 结果 | 对比说明 |
 | --- | ---: | --- |

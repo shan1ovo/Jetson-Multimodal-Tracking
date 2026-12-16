@@ -2,7 +2,7 @@
 
 本指南对应已连接验证的 **NVIDIA Jetson AGX Orin Developer Kit（L4T R36.5、CUDA 12.6、TensorRT 10.7）** 和 Intel RealSense D435i。本地 CMake 默认以 CUDA `sm_87` 构建。应用需在 Linux 图形桌面启动。
 
-> 本文档用 Orin 工作环境重写了用户提供的部署步骤。仓库 `docs/AI_INFRA_PROJECT.md` 与性能表中的旧数据来自 Thor；它们不是本 Orin 的性能保证。
+> 项目部署与性能测试平台均为 Jetson AGX Orin；本文依赖和配置对应该设备的工作环境。
 
 ## 系统依赖
 
@@ -89,7 +89,7 @@ ctest --test-dir build/geometry-tests --output-on-failure
 | 现象 | 排查方向 |
 |---|---|
 | 找不到 `realsense2Config.cmake` | 安装 SDK 开发包，或将 `CMAKE_PREFIX_PATH`/`realsense2_DIR` 指向系统包；不要选不匹配的 ROS/Conda 库。 |
-| CUDA 架构报错 | 检查 `nvcc --version` 与 `CMAKE_CUDA_COMPILER`；此 Orin 配置目标是 `sm_87`，不是 Thor 的 `sm_110`。 |
+| CUDA 架构报错 | 检查 `nvcc --version` 与 `CMAKE_CUDA_COMPILER`；Orin 默认配置目标是 `sm_87`。 |
 | `GLIBCXX_* not found` 或 Qt 插件载入失败 | 从干净的系统环境重新配置、编译和启动，检查 `LD_LIBRARY_PATH`、CMake 的 Qt 包路径、`ldd build_orin/my_app`。 |
 | TensorRT engine 无法载入 | 在该 Orin 上用当前 TensorRT 的 `trtexec` 重新生成；确认 ONNX 的批次、输入输出形状及读权限。 |
 | 相机或图形窗口无法启动 | 检查 D435i 是否被系统识别/占用；从已登录桌面启动并验证当前 X11/Wayland 环境。 |

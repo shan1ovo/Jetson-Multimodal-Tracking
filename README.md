@@ -12,8 +12,7 @@
 
 [![点击界面截图查看 MP4 演示视频](docs/images/interface.png)](docs/media/demo.mp4)
 
-
-Uploading demo.mp4…
+https://github.com/user-attachments/assets/61bad72a-626d-44e6-84d1-836578faecdc
 
 
 [打开演示视频（MP4）](docs/media/demo.mp4)

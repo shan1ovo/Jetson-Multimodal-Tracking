@@ -37,7 +37,7 @@
 └── .gitignore                 # 忽略模型、构建产物等本地文件
 ```
 
-**主要数据流：** D435i 采集彩色、IR2 和深度帧 → `FrameDispatcher` 在线程间传递 → `alg_pipeline` 调用 YOLOv8n/TensorRT 完成彩色与红外双路检测，再进行几何关联跟踪 → Qt 界面显示检测框、轨迹 ID 和距离。深度图用于辅助投影和测距，不作为网络输入。
+**主要数据流：** D435i 采集彩色、IR2 和深度帧 → `FrameDispatcher` 在线程间传递 → `alg_pipeline` 调用 YOLOv8n/TensorRT 完成彩色与红外双路检测，再进行几何关联跟踪 → Qt 界面显示检测框、轨迹 ID 和距离。
 
 ## 硬件与依赖
 
@@ -79,4 +79,3 @@ bash run.sh
 
 `run.sh` 默认使用 `build_orin/my_app`。请勿将 `.engine` 跨 Jetson 型号或 TensorRT 版本复用。
 
-[GitHub 上传说明](GITHUB_PUBLISHING.md)

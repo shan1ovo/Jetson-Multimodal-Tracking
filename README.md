@@ -22,53 +22,19 @@
 
 ```text
 .
-├── algorithm/                         # 检测、预处理、后处理与跟踪算法
-│   ├── alg_pipeline/
-│   │   ├── include/algorithm.h        # 算法流水线接口与数据交接定义
-│   │   └── src/alglorithm.cpp         # 双路检测和跟踪的处理流程
-│   ├── yolo/                          # YOLOv8n / TensorRT 推理
-│   │   ├── common/
-│   │   │   ├── trt_utils.h            # TensorRT 辅助定义
-│   │   │   └── yolo_datatype.h        # 检测输入、输出等数据结构
-│   │   ├── include/
-│   │   │   ├── yolov8.h               # YOLO 推理接口
-│   │   │   └── yolov8cu.h             # CUDA 预处理/后处理接口
-│   │   └── src/
-│   │       ├── yolov8.cpp             # TensorRT engine 加载与推理
-│   │       └── postscope.cu           # CUDA 图像预处理与检测后处理
-│   ├── sort/                          # RGB/IR 双源几何跟踪
-│   │   ├── include/my_tracker.h       # 跟踪器封装接口
-│   │   ├── src/my_tracker.cpp         # 双源检测关联与轨迹管理
-│   │   └── 3rdparty/deepsort/         # DeepSORT 跟踪基础组件
-│   │       ├── include/               # 卡尔曼滤波、匹配及轨迹类型
-│   │       ├── src/                   # 关联、滤波与跟踪实现
-│   │       └── GPL-2.0.txt            # 第三方组件许可证
-│   └── common/logg.h                 # 算法日志定义
-├── common/include/                   # 应用共享数据与帧分发
-│   ├── FrameDispatcher.h              # 线程间最新帧/结果分发
-│   └── data.h                         # 应用共享参数与类型定义
-├── d453i/                             # Intel RealSense D435i 采集控制
-│   ├── include/RealSenseController.h  # 相机控制接口
-│   └── src/realsensecontroller.cpp    # 彩色、IR2、深度帧采集
-├── include/mainwindow.h               # Qt 主窗口声明
-├── src/                               # 桌面应用与界面
-│   ├── main.cpp                       # 程序入口
-│   └── mainwindow.cpp                 # 线程管理、图像显示与结果绘制
-├── tools/build_engine.sh              # 用本机 TensorRT trtexec 生成 FP16 engine
-├── docs/                              # 部署说明、项目报告、图片和演示视频
-│   ├── DEPENDENCIES.md                # Orin 环境与部署指南
-│   ├── PROJECT_REPORT.md              # 系统流程及性能数据说明
-│   ├── AI_INFRA_PROJECT.md            # CUDA/TensorRT 推理优化说明
-│   ├── JUSHEN_INTELLIGENCE.md         # 应用操作说明
-│   ├── images/                        # 架构图与界面截图
-│   │   ├── architecture.jpeg
-│   │   ├── pipeline.jpeg
-│   │   └── interface.png
-│   └── media/demo.mp4                 # 演示视频
-├── CMakeLists.txt                     # CUDA/C++、TensorRT、Qt 与相机库构建配置
-├── run.sh                             # 启动桌面应用
-├── .gitignore                         # 忽略构建产物、模型和本地录屏等
-└── GITHUB_PUBLISHING.md               # GitHub 发布检查与上传说明
+├── algorithm/                 # 检测与跟踪算法
+│   ├── alg_pipeline/          # 双路检测与跟踪流程
+│   ├── yolo/                  # YOLOv8n、TensorRT 与 CUDA 推理
+│   └── sort/                  # RGB/IR 几何关联与轨迹管理
+├── common/include/            # 共享数据与线程间帧分发
+├── d453i/                     # RealSense D435i 采集控制
+├── include/                   # Qt 主窗口头文件
+├── src/                       # 程序入口与界面实现
+├── tools/                     # TensorRT engine 构建脚本
+├── docs/                      # 部署文档、架构图、界面图与演示视频
+├── CMakeLists.txt             # 项目构建配置
+├── run.sh                     # 应用启动脚本
+└── .gitignore                 # 忽略模型、构建产物等本地文件
 ```
 
 **主要数据流：** D435i 采集彩色、IR2 和深度帧 → `FrameDispatcher` 在线程间传递 → `alg_pipeline` 调用 YOLOv8n/TensorRT 完成彩色与红外双路检测，再进行几何关联跟踪 → Qt 界面显示检测框、轨迹 ID 和距离。深度图用于辅助投影和测距，不作为网络输入。
